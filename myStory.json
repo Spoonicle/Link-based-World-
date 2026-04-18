@@ -1,58 +1,204 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
-    "InitialLocation": "Kresge",
+    "Title": "Reminiscense",
+    "Credits": "Created by Mason Reoch (mreoch@ucsc.edu).",
+    "InitialLocation": "FrontDoor",
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "FrontDoor": {
+            "Body": "You feel the familiar cold steel handle inderneath your hand as you squeeze. The door pushes open to reveal an ever familiar enterance.",
             "Choices": [
                 {
-                    "Text": "South",
-                    "Target": "Porter"
+                    "Text": "Enterance",
+                    "Target": "Enterance"
                 }
             ]
         },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
+        "Enterance": {
+            "Body": "The cold, still air lingers against your skin. Picture frames litter the wall, and dusty sunstreaks fall in from the far window.",
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Kresge"
+                    "Text": "Kitchen",
+                    "Target": "Kitchen"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
+                    "Text": "Living Room",
+                    "Target": "Living Room"
                 }
             ]
         },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
+        "Kitchen": {
+            "Body": "The sun gives the kitchen a warm glow as you run your hand across the dusty, wooden countertop. Thirsty, you open the cabinets above for a glass, however to find them empty. Strange." ,
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Porter"
+                    "Text": "Back to Enterance",
+                    "Target": "Enterance"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Oakes"
+                    "Text": "Bathroom",
+                    "Target": "Bathroom"
+                },
+                {
+                    "Text": "Staircase",
+                    "Target": "Staircase"
                 }
             ]
+
         },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
+        "Living Room": {
+            "Body": "The vast room removed most heat from around you, leaving you wishing to be somewhere else. You sit down on the couch and feel it's cold fabric against you. You take a nice, deep breath and unwind.",
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
+                    "Text": "Staircase",
+                    "Target": "Staircase"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Beyond"
+                    "Text": "...what's this new door?",
+                    "Target": "Office",
+                    "Requires": "office_access"
+                }
+            ]
+
+        },
+        "Office": {
+            "Body": "Your fathers old study. This room is very unfamiliar, and although its empty you feel as if you must be on your best behaviour... A glint catches your eye as you turn towards the bookshelf. ",
+            "Choices": [
+                {
+                    "Text": "Staircase",
+                    "Target": "Staircase"
+                },
+                {
+                    "Text": "Bookshelf",
+                    "Target": "Bookshelf"
+                }
+            ]
+
+        },
+        "Bookshelf": {
+            "Body": "You approach the bookshelf and find yourself drawn to one of its ancient looking book binding. As you peel the book from its place, you notice a small crease in one of the pages. As you open the book, the pages move like liquid, never splashing over the page edge. You intuitively reach down, into the book, feeling around through the thick, fluid substance. Your hands grasp something, and as you pull your hand out of the water, you find yourself holding an ornate, thick brass key.  ",
+            "Unlock": "key_obtained",
+            "Choices": [
+                {
+                    "Text": "Staircase",
+                    "Target": "Staircase"
+                }
+            ]
+
+        },
+        "Bathroom": {
+            "Body": "The soft white aesthetic blinds you as you open the door. You wonder how you wound up here given you have no desire to actually use the restroom.",
+            "Choices": [
+                {
+                    "Text": "Back to Kitchen",
+                    "Target": "Kitchen"
                 }
             ]
         },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+        "Staircase": {
+            "Body": "The first step creaks as you let your weight lay into it. The soft knock of your shoe against the wooden step calms you. Staircases always did make you nervous. Atop the staircase you find an ever familiar sequence of doors",
+            "Choices": [
+                {
+                    "Text": "Brother's Room",
+                    "Target": "Brother's Room"
+                },
+                {
+                    "Text": "Parent's Room",
+                    "Target": "Parent's Room"
+                },
+                {
+                    "Text": "Your Room",
+                    "Target": "Your Room"
+                },
+                {
+                    "Text": "...Hallway?",
+                    "Target": "Hallway"
+                },
+                {
+                    "Text": "Hallway Door",
+                    "Target": "Hallway Door",
+                    "Requires": "key_obtained"
+                }
+            ]
+        },
+        "Brother's Room": {
+            "Body": "You open the door to find your brothers room the cleanest it has ever been. Toys lined up on shelves, cloths folded in drawers. This uncanny cleanliness makes you second guess just where you really are.",
+            "Choices": [
+                {
+                    "Text": "Your Room",
+                    "Target": "Your Room"
+                },
+                {
+                    "Text": "Parent's Room",
+                    "Target": "Parent's Room"
+                },
+                {
+                    "Text": "...Hallway...",
+                    "Target": "Hallway"
+                }
+            ]
+        },
+         "Hallway": {
+            "Body": "You realize the hallway you remember is no longer in front of you. A long, coiling and twisting version lay in its place. As you walk forwards, you find that you cannot approach this phenonimon.",
+            "Unlock": "office_access",
+            "Choices": [
+                {
+                    "Text": "Downstairs",
+                    "Target": "Enterance"
+                },
+                {
+                    "Text": "Parent's Room",
+                    "Target": "Parent's Room"
+                },
+                {
+                    "Text": "Brother's Room",
+                    "Target": "Brother's Room"
+                },
+                {
+                    "Text": "Your Room",
+                    "Target": "Your Room"
+                }
+            ]
+        },
+        "Your Room": {
+            "Body": "You smell the dull air and are hit with a volley of recollection. Memories you forgot, flavors you miss, scents you long for. You lay on your carpet and stair up at the ceilng, wondering where it all went. ",
+            "Choices": [
+                {
+                    "Text": "Parent's Room",
+                    "Target": "Parent's Room"
+                },
+                {
+                    "Text": "Brother's Room",
+                    "Target": "Brother's Room"
+                },
+                {
+                    "Text": "Hallway...",
+                    "Target": "Hallway"
+                }
+            ]
+        },
+         "Parent's Room": {
+            "Body": "Standing in front of the door you find yourself hoping your parents are within, you miss them. As you grasp the handle, it doesn't budge. Your're locked out.",
+            "Choices": [
+                {
+                    "Text": "...Hall...way....",
+                    "Target": "Hallway"
+                },
+                {
+                    "Text": "Brother's Room",
+                    "Target": "Brother's Room"
+                },
+                {
+                    "Text": "Your Room",
+                    "Target": "Your Room"
+                }
+            ]
+        },
+        "Hallway Door": {
+            "Body": "You slowly place one foot in front of the other as you approach the hallway. It feels almost as if you are swimming through the air itself. As you reach the door at the end of the hall, you notice the large keyhole in its center. As you slide in the brass key, it clicks into place. You twist it slowly to its side, feeling heavy resistance the entire way. As it finally comes to rest, the door slides open, revealing a brightness that blinds you...",
+            "Choices": [
+                {
+                    "Text": "The End",
+                    "Target": ""
+                }
+            ]
         }
     }
 }

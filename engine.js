@@ -13,6 +13,8 @@ class Engine {
         this.output = document.body.appendChild(document.createElement("div"));
         this.actionsContainer = document.body.appendChild(document.createElement("div"));
 
+        this.flags = new Set();
+
         fetch(storyDataUrl).then(
             (response) => response.json()
         ).then(
@@ -23,12 +25,26 @@ class Engine {
         );
     }
 
+    setFlag(flagName) {
+    this.flags.add(flagName);
+    }
+
+    hasFlag(flagName) {
+        return this.flags.has(flagName);
+    }
+
     gotoScene(sceneClass, data) {
         this.scene = new sceneClass(this);
         this.scene.create(data);
     }
 
     addChoice(action, data) {
+
+        if (data.Requires && !this.hasFlag(data.Requires))
+        {
+            return;
+        }
+
         let button = this.actionsContainer.appendChild(document.createElement("button"));
         button.innerText = action;
         button.onclick = () => {
@@ -36,7 +52,7 @@ class Engine {
                 this.actionsContainer.removeChild(this.actionsContainer.firstChild)
             }
             this.scene.handleChoice(data);
-        }
+        };
     }
 
     setTitle(title) {
@@ -55,7 +71,6 @@ class Scene {
     constructor(engine) {
         this.engine = engine;
     }
-
     create() { }
 
     update() { }
